@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+    AI Assistant Panel Template
+}}
+<div id="aiassistant-fab" class="ai-fab" role="button" tabindex="0" aria-label="{{#str}}aiassistant, local_aiassistant{{/str}}">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+</div>
+
+<div id="aiassistant-panel" class="ai-panel" aria-hidden="true" role="dialog" aria-labelledby="ai-panel-title">
+    <div class="ai-panel-overlay"></div>
+    <div class="ai-panel-content">
+        <div class="ai-header">
+            <h4 id="ai-panel-title" class="ai-title">{{#str}}aiassistant, local_aiassistant{{/str}}</h4>
+            <div class="ai-header-actions">
+                <button class="ai-new-chat btn btn-sm btn-outline-secondary" aria-label="{{#str}}newchat, local_aiassistant{{/str}}" title="{{#str}}newchat, local_aiassistant{{/str}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                </button>
+                <button class="ai-close" aria-label="{{#str}}close, local_aiassistant{{/str}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="ai-info-bar">
+            <span class="ai-token-counter" id="ai-token-counter">Tokens: 0</span>
+        </div>
+
+        <div class="ai-messages" id="ai-messages" role="log" aria-live="polite" aria-atomic="false">
+            <div class="ai-welcome">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path>
+                </svg>
+                <p>{{#str}}typequestion, local_aiassistant{{/str}}</p>
+            </div>
+        </div>
+
+        <div class="ai-input-wrapper">
+            {{#allowcoursecontext}}
+            <div class="ai-context-toggle">
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input" id="ai-include-context">
+                    <span class="form-check-label">{{#str}}includecontext, local_aiassistant{{/str}}</span>
+                </label>
+            </div>
+            {{/allowcoursecontext}}
+            
+            <div class="ai-input">
+                <textarea 
+                    id="ai-textarea" 
+                    class="ai-textarea" 
+                    placeholder="{{#str}}typequestion, local_aiassistant{{/str}}"
+                    rows="1"
+                    aria-label="{{#str}}typequestion, local_aiassistant{{/str}}"></textarea>
+                <button class="ai-send btn btn-primary" id="ai-send-btn" aria-label="{{#str}}send, local_aiassistant{{/str}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
